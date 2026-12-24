@@ -75,6 +75,48 @@ local words = {
   { "krokodili", "kro-ko-DEE-lee", "Esperanto", "To speak your own language when everyone should be using Esperanto." },
 }
 
+-- where each language comes from
+local from = {
+  Arabic = "Arabian Peninsula",
+  Armenian = "Armenia",
+  Catalan = "Catalonia, Spain",
+  Chinese = "China",
+  Czech = "Czechia",
+  Danish = "Denmark",
+  Dutch = "Netherlands",
+  Esperanto = "invented in Poland, 1887",
+  Finnish = "Finland",
+  French = "France",
+  Georgian = "Georgia",
+  German = "Germany",
+  Greek = "Greece",
+  Hawaiian = "Hawaii, USA",
+  Hebrew = "Israel",
+  Hindi = "India",
+  Icelandic = "Iceland",
+  Indonesian = "Indonesia",
+  Irish = "Ireland",
+  Italian = "Italy",
+  Japanese = "Japan",
+  Korean = "Korea",
+  Maori = "New Zealand",
+  Norwegian = "Norway",
+  Portuguese = "Portugal",
+  Quechua = "Peru",
+  Romanian = "Romania",
+  Russian = "Russia",
+  Scots = "Scotland",
+  Spanish = "Spain",
+  Swahili = "Kenya and Tanzania",
+  Swedish = "Sweden",
+  Tagalog = "Philippines",
+  Turkish = "Turkey",
+  Ukrainian = "Ukraine",
+  Welsh = "Wales",
+  Yiddish = "Germany, then Eastern Europe",
+  Zulu = "South Africa",
+}
+
 local today = day()                       -- nil until Wi-Fi sets the clock
 local i = today and (today * 29) % #words + 1 or rnd(#words)
 local first, t, spin = i, 0, 0
@@ -116,8 +158,9 @@ function draw()
   globe(424, 92, 40)
   local size = textw(w[1], 3) < 340 and 3 or 2
   text(w[1], 24, 58 + (3 - size) * 8, 0xFFFFFF, size)
-  text("say: " .. w[2], 26, 116, 0xFFB84D, 1)
-  rect(24, 142, W - 48, 2, 0x5A3E14)
-  wrap(w[4], 24, 154, W - 48, 0xFFE9C4, 2, spin > 0 and 0 or (t * 40) // 1)
+  text("say:  " .. w[2], 26, 108, 0xFFB84D, 1)
+  text("from: " .. from[w[3]], 26, 127, 0x7FCBFF, 1)
+  rect(24, 147, W - 48, 2, 0x5A3E14)
+  wrap(w[4], 24, 156, W - 48, 0xFFE9C4, 2, spin > 0 and 0 or (t * 40) // 1)
   text("BTN1 another word   UP first word   BTN2 back", W // 2, H - 26, 0x9A7B4A, 1, 1)
 end
